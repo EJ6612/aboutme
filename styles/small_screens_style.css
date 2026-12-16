@@ -70,11 +70,6 @@
     }
 
     /* Projects Card */
-    .projects-card section {
-        visibility: hidden;
-        display: none;
-    }
-
     .cm-butt-box {
         margin-top: 48px;
     }
@@ -94,13 +89,5 @@
     .topnav a:hover {
         background-color: #1B7ECC;
         color: white;
-    }
-}
-
-/* Tablet Design */
-@media screen and (max-width: 1100px) {
-
-    #projectsFrame {
-        width: 100%;
     }
 }

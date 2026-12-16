@@ -46,12 +46,69 @@
           <p>See the various projects that I have worked on. Each individual project has 
             taught me important principles that, collectively, have led me to where I am now.
           </p>
-          <section>
-            <button class="project-button" id="prevButton"><img class="invert-in-light" src="images/left-arrow.png" alt="see previous (button)"></button>
-            <iframe id="projectsFrame" src="projects/project-cards/project2.html"></iframe>
-            <button class="project-button" id="nextButton"><img class="invert-in-light" src="images/right-arrow.png" alt="see next (button)"></button>
-            <script src="scripts/project_frame.js"></script>
+          <section class="project-carousel" data-start="1">
+            <button class="carousel-arrow carousel-prev" type="button"><img class="invert-in-light" src="images/left-arrow.png" alt="see previous (button)"></button>
+
+            <div class="carousel-track" tabindex="0">
+              <article class="project-slide">
+                <div class="slide-text">
+                  <h2>Uplift Link</h2>
+                  <p>BYU-I 2024 Hackathon project. Built in .NET MAUI.</p>
+                </div>
+                <div class="slide-media">
+                  <img class="slide-screenshot" src="projects/images/upliftLink/screenshot_UL.jpg" alt="screenshot of Uplift Link running on an iOS emulator" loading="lazy">
+                  <div class="slide-links">
+                    <a href="https://github.com/EJ6612/UpliftLink" target="_blank" rel="noopener">
+                      <img class="invert-in-light" src="projects/images/github-mark-white.png" alt="GitHub logo">
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="project-slide">
+                <div class="slide-text">
+                  <h2>easEquations</h2>
+                  <p>A project that I began in high school after a teacher said that if 
+                    we coded our own app, we could use it on the math final. Over time
+                    it evolved into a bit of a sandbox of where I played around with UI 
+                    via XAML, classes in C#, and other features that seemed fun to try.
+                    For a while, I have considered this my 'flagship' app.</p>
+                </div>
+                <div class="slide-media">
+                  <img class="slide-screenshot" src="projects/images/easEquations/ss1_2.3.1.png" alt="screenshot of the Windows easEquations app">
+                  <div class="slide-links">
+                    <a href="https://apps.microsoft.com/store/detail/easequations-math-made-easy/9PL68PBZLGR5?hl=en-us&gl=us" target="_blank" rel="noopener">
+                      <img src="projects/images/Microsoft_Store_icon.png" alt="Microsoft Store logo">
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="project-slide">
+                <div class="slide-text">
+                  <h2>Silent Inquisition</h2>
+                  <p>First published game. Worked with a small team in high school as a final project during my time at Sno-Isle Tech. Built for Windows 8.1,
+                    coded with the Unity Engine in C#.</p>
+                </div>
+                <div class="slide-media">
+                  <img class="slide-screenshot" src="projects/images/silentinq/screenshot.jpeg" alt="screenshot of the Windows easEquations app" loading="lazy">
+                  <div class="slide-links">
+                    <a href="https://apps.microsoft.com/store/detail/silent-inquisition/9P9GT070GNZX?hl=en-us&gl=us" target="_blank" rel="noopener">
+                      <img src="projects/images/Microsoft_Store_icon.png" alt="Microsoft Store logo">
+                    </a>
+                    <a href="https://github.com/EJ6612/silentinquisition" target="_blank" rel="noopener">
+                      <img class="invert-in-light" src="projects/images/github-mark-white.png" alt="git logo">
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <button class="carousel-arrow carousel-next" type="button"><img class="invert-in-light" src="images/right-arrow.png" alt="see next (button)"></button>
+
+            <div class="carousel-dots"></div>
           </section>
+          <script src="scripts/project_carousel.js"></script>
           
           <div class="gtp">
               <a class="go-to-projects" href="projects/index.html">See more Projects</a>

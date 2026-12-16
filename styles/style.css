@@ -90,28 +90,186 @@ p {
     margin: 2.5em 1.25em 1em;
 }
 
-.projects-card section {
-    display: flex;
-    align-content: center;
+/* Projects carousel: a native scroll-snap track (swipe, trackpad,
+   arrows, dots and keyboard all move the same scroll position). */
+.project-carousel {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+        "prev track next"
+        ".    dots  .";
     align-items: center;
+    column-gap: 0.5em;
+    margin-top: 1em;
 }
 
-#projectsFrame {
-    border: none;
-    background-color: transparent;
-    border-radius: 0.33em;
-    height: 450px;
+.carousel-track {
+    grid-area: track;
+    position: relative;          /* slides' offsetLeft is measured from here */
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-radius: 0.5em;
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-track:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 4px;
+}
+
+.project-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2em;
+    align-items: center;
+    padding: 1em 1.25em;
+    box-sizing: border-box;
+}
+
+.slide-text h2 {
+    font-size: 1.6em;
+    margin: 0 0 0.4em;
+}
+
+.slide-text p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.slide-media {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9em;
+}
+
+.slide-screenshot {
+    display: block;
     width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 0.5em;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px var(--shadow);
 }
 
-.project-button {
-    color: var(--text);
-    background-color: transparent;
-    border-color: transparent;
-    border-radius: 0.33em;
-    text-align: center;
-    margin: 1em 1em;
+.slide-links {
+    display: flex;
+    gap: 14px;
+}
+
+.slide-links a {
+    display: block;
+    opacity: 0.85;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.slide-links a:hover,
+.slide-links a:focus-visible {
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+.slide-links img {
+    display: block;
+    height: 36px;
+    width: auto;
+}
+
+.carousel-arrow {
+    background: none;
+    border: none;
+    padding: 0.5em;
+    border-radius: 50%;
     cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel-arrow:hover,
+.carousel-arrow:focus-visible {
+    opacity: 1;
+    background-color: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.carousel-arrow img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.carousel-prev { grid-area: prev; }
+.carousel-next { grid-area: next; }
+
+.carousel-dots {
+    grid-area: dots;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 0.75em;
+}
+
+.carousel-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text) 25%, transparent);
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.carousel-dot[aria-current="true"] {
+    width: 22px;
+    background: var(--accent);
+}
+
+/* Bigger tap target than the visible dot */
+.carousel-dot {
+    position: relative;
+}
+
+.carousel-dot::after {
+    content: "";
+    position: absolute;
+    inset: -8px -4px;
+}
+
+@media (max-width: 675px) {
+    .project-carousel {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "track"
+            "dots";
+    }
+
+    .carousel-arrow {
+        display: none;           /* swipe + dots on phones */
+    }
+
+    .project-slide {
+        grid-template-columns: 1fr;
+        gap: 1em;
+        padding: 0.5em 0.25em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel-dot,
+    .slide-links a {
+        transition: none;
+    }
 }
 
 .gtp {
