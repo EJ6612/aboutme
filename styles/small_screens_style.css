@@ -1,16 +1,6 @@
 /* Mobile Design */
 @media screen and (max-width: 900px) {
 
-    /* Footer */
-
-    footer {
-        margin-top: 0px;
-        flex-direction: column;
-    }
-
-    footer a {
-        padding: 5px;
-    }
 
     /* Navigation Bar */
 
@@ -77,38 +67,6 @@
         text-align: center;
         margin: 0px 1em;
         margin-bottom: 20px;
-    }
-
-    /* Intro Cards */
-    .introduction-cards {
-        grid-column: 3/10;
-        display: grid;
-        margin-top: 0.25em;    
-        grid-template-columns: 1fr;
-    }
-
-    .intro-card-text {
-        padding: 0.25em 1.5em;
-        border-radius: 0.33em;
-        margin: 1em 0px;
-        color: var(--text-on-brand);
-        width: 100%;
-    }
-
-    #creative {
-        grid-column: 1;
-    }
-
-    #fun {
-        grid-column: 1;
-    }
-
-    #personal {
-        grid-column: 1;
-    }
-
-    #sociable {
-        grid-column: 1;
     }
 
     /* Projects Card */

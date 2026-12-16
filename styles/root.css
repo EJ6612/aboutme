@@ -53,10 +53,17 @@
     --chip-bg:      light-dark(#F5F6F6, #FAFAFA);
 }
 
-/* White artwork (icons, arrows, signatures) flips dark on light backgrounds.
-   Add class="invert-in-light" to any white-on-transparent image. */
+/* Single-colour artwork that must flip with the theme:
+   class="invert-in-light" on white-on-transparent images,
+   class="invert-in-dark"  on black-on-transparent images. */
 @media (prefers-color-scheme: light) {
     .invert-in-light {
+        filter: invert(1);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .invert-in-dark {
         filter: invert(1);
     }
 }
