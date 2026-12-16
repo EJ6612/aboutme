@@ -3,3 +3,7 @@
 
 # draw.io backups
 *.drawio.bkp
+
+# Design source files
+affinity/
+files/aboutme.drawio
