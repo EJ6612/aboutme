@@ -16,16 +16,8 @@
   --logo-width: 150px;
   --mobile-bar-h: 60px;
   --mobile-logo-size: 78px;
-
-  /* Accent follows the logo (header.js sets data-theme on <html>) */
-  --accent: var(--color-accent-2, #1BE510);
-  --accent-glow: color-mix(in srgb, var(--accent) 55%, transparent);
-  /* accent as text: darkened on light backgrounds so it stays readable */
-  --accent-ink: light-dark(color-mix(in srgb, var(--accent) 55%, black), var(--accent));
+  /* --accent, --accent-ink and --accent-glow come from root.css */
 }
-
-:root[data-theme="green"] { --accent: var(--color-accent-2, #1BE510); }
-:root[data-theme="blue"]  { --accent: var(--color-accent-1, #008BE2); }
 
 /* The element itself is an invisible positioning wrapper;
    .sh-bar is the floating bar. */
@@ -86,6 +78,10 @@ site-header *::after {
 
 .sh-logo:hover {
   transform: scale(1.04);
+}
+
+.sh-logo picture {
+  display: block;
 }
 
 .sh-logo img {
@@ -207,6 +203,7 @@ site-header *::after {
     border-bottom-color: transparent; /* no line where it meets the bar */
   }
 
+  .sh-logo picture,
   .sh-logo img {
     width: 100%;
   }

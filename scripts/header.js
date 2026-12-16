@@ -7,18 +7,14 @@
    and as the first thing in <body>:
      <site-header></site-header>
 
-   The logo picks the colour theme. Change DEFAULT_LOGO to switch it
-   site-wide, or override one page with <site-header logo="blue">.
-   To add a logo: add it to SITE_LOGOS, then give its name an --accent
-   colour in styles/header.css (:root[data-theme="..."]).
+   The logo follows the visitor's light/dark setting, like the accent
+   colour in styles/root.css (--accent): blue in light, green in dark.
    ========================================================== */
 
 const SITE_LOGOS = {
-  green: "/images/signatures/signature_new_logo_retro.png",
-  blue: "/images/signatures/signature_new_logo_retro_blue.png",
+  light: "/images/signatures/signature_new_logo_retro_blue.png",
+  dark: "/images/signatures/signature_new_logo_retro.png",
 };
-
-const DEFAULT_LOGO = "green";
 
 const NAV_LINKS = {
   left: [
@@ -41,10 +37,6 @@ class SiteHeader extends HTMLElement {
     this.setAttribute("data-rendered", "");
     this.setAttribute("role", "banner");
 
-    const requested = this.getAttribute("logo");
-    const logo = requested in SITE_LOGOS ? requested : DEFAULT_LOGO;
-    document.documentElement.dataset.theme = logo;
-
     const here = normalizePath(location.pathname);
     const current = (href) => (normalizePath(href) === here ? ' aria-current="page"' : "");
 
@@ -58,7 +50,10 @@ class SiteHeader extends HTMLElement {
       <nav class="sh-bar">
         <div class="sh-side sh-left">${NAV_LINKS.left.map(link).join("")}</div>
         <a class="sh-logo" href="/" aria-label="Home"${current("/")}>
-          <img src="${SITE_LOGOS[logo]}" alt="Logo" />
+          <picture>
+            <source srcset="${SITE_LOGOS.dark}" media="(prefers-color-scheme: dark)" />
+            <img src="${SITE_LOGOS.light}" alt="Logo" />
+          </picture>
         </a>
         <div class="sh-side sh-right">${NAV_LINKS.right.map(link).join("")}</div>
       </nav>`;
