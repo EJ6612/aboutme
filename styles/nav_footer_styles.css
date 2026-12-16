@@ -51,42 +51,51 @@ header {
     top: 0.5em;
 }
 
-/* Footer */
+/* Footer (markup in /footer.html) */
 footer {
-    background-color: #C74444;
-    color: white;
-    padding: 25px 50px;
-    margin-top: 100px;
+    max-width: 1100px;
+    margin: 60px auto 0;
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
-}
-
-footer a {
-    color: #1E1E1E;
-    text-decoration: none;
-    padding: 15px; 
+    gap: 16px;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 footer p {
-    font-size: 1.2em;
+    margin: 0;
+    font-size: 0.85rem;
 }
 
-footer p a:hover {
-    text-decoration: underline;
+footer .social {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+footer .social a {
+    display: block;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+
+footer .social a:hover,
+footer .social a:focus-visible {
+    opacity: 1;
 }
 
 footer .social img {
-    padding-top: 15px;
-    border-radius: 5px;
-    height: 50px;
+    display: block;
+    height: 22px;
+    width: auto;
 }
 
-.footer-logo {
-    height: 70px;
-}
-
-.footer-site {
-    text-align: center;
-    color: #1E1E1E;
+@media (max-width: 768px) {
+    footer {
+        margin-top: 40px;
+        padding: 14px 20px;
+    }
 }

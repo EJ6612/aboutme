@@ -1,18 +1,10 @@
-:root {
-    /* change the values below to your colors from your palette */
-    --primary-color: #1B7ECC;
-    --secondary-color: #C74444;
-    --accent1-color: #803985;
-    --accent2-color: #1e1e1e;
-}  
-
 .project-card-individual {
     grid-column: 2/12;
-    background-color: var(--accent2-color);
+    background-color: var(--surface);
     margin: 1.25em 0px;
     border-radius: 0.33em;
     padding: 2em;
-    color: white;
+    color: var(--text);
 }
 
 #navbar-current {
@@ -56,7 +48,7 @@
 .project-screenshot {
     width: 100%;
     border-radius: 0.5em;
-    box-shadow: 0px 0px 15px rgb(22, 22, 22);
+    box-shadow: 0px 0px 15px var(--shadow-strong);
 }
 
 .projects-title {

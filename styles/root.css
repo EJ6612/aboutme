@@ -1,0 +1,69 @@
+/* ==========================================================
+   Site-wide colour tokens. Load this first on every page.
+
+   The site follows the visitor's system light/dark setting.
+   Each semantic colour is light-dark(<light value>, <dark value>).
+   Stylesheets should use these tokens, not raw colours.
+   ========================================================== */
+
+:root {
+    color-scheme: light dark;
+
+    /* Brand palette */
+    --color-primary:        #008b8b; /* darkcyan base */
+    --color-primary-dark:   #006666; /* hover / pressed state */
+    --color-primary-deeper: #004c4c; /* footer background */
+    --color-primary-light:  #00aaaa; /* highlights, badges */
+    --color-primary-subtle: #e0f5f5; /* tinted backgrounds */
+
+    /* Neutral palette */
+    --color-ink:            #0d2626; /* near-black with a cyan tint */
+    --color-ink-muted:      #4a7070; /* secondary text */
+    --color-border:         #d0e8e8; /* light borders */
+    --color-surface:        #f4fbfb; /* page / card background */
+    --color-white:          #ffffff;
+
+    --color-accent-1: #008BE2; /* Brilliant Azure */
+    --color-accent-2: #1BE510; /* Radioactive Grass */
+    --color-foundation: #0E0E0E; /* Onyx */
+
+    /* Older site palette (same in both modes: always used under white text) */
+    --color-brand-red:    #C74444;
+    --color-brand-purple: #803985;
+    --color-brand-maroon: #8D0F0F;
+
+    /* ---------- Semantic colours ---------- */
+
+    /* Page and cards */
+    --bg:           light-dark(#F2F4F4, var(--color-foundation));
+    --surface:      light-dark(#FFFFFF, #1E1E1E);
+    --border:       light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.10));
+    --grid-line:    light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.06));
+
+    /* Text */
+    --text:         light-dark(#161818, #F2F2F2);
+    --text-muted:   light-dark(#4F5757, #B4B8B8);
+    --text-on-brand: #FFFFFF; /* on the blue / red / purple brand fills */
+
+    /* Shadows (just the colour; pair with your own offsets/blur) */
+    --shadow:        light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.60));
+    --shadow-strong: light-dark(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.85));
+
+    /* A light "chip" behind full-colour logos that need a pale backdrop */
+    --chip-bg:      light-dark(#F5F6F6, #FAFAFA);
+}
+
+/* Single-colour artwork that must flip with the theme:
+   class="invert-in-light" on white-on-transparent images,
+   class="invert-in-dark"  on black-on-transparent images. */
+@media (prefers-color-scheme: light) {
+    .invert-in-light {
+        filter: invert(1);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .invert-in-dark {
+        filter: invert(1);
+    }
+}
