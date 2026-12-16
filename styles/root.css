@@ -1,0 +1,22 @@
+:root {
+    /* Brand palette */
+    --color-primary:        #008b8b; /* darkcyan base */
+    --color-primary-dark:   #006666; /* hover / pressed state */
+    --color-primary-deeper: #004c4c; /* footer background */
+    --color-primary-light:  #00aaaa; /* highlights, badges */
+    --color-primary-subtle: #e0f5f5; /* tinted backgrounds */
+
+    /* Neutral palette */
+    --color-ink:            #0d2626; /* near-black with a cyan tint */
+    --color-ink-muted:      #4a7070; /* secondary text */
+    --color-border:         #d0e8e8; /* light borders */
+    --color-surface:        #f4fbfb; /* page / card background */
+    --color-white:          #ffffff;
+
+
+    --color-accent-1: #008BE2; /* Brilliant Azure */
+
+    --color-accent-2: #1BE510; /* Radioactive Grass */
+
+    --color-foundation: #0E0E0E; /* Onyx */
+}
