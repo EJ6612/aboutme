@@ -31,8 +31,8 @@ p {
 {
     grid-column: 5/9;
     border-color: transparent;
-    background-color: var(--color-brand-maroon);
-    color: var(--text-on-brand);
+    background-color: var(--accent);
+    color: var(--on-accent);
     text-decoration: none;
     border-radius: 0.33em;
     font-family: 'Segoe UI', Arial, Tahoma, Geneva, Verdana, sans-serif;
@@ -58,7 +58,7 @@ p {
 }
 
 .welcome-card-photo {
-    border: 1em solid var(--color-brand-purple);
+    border: 1em solid var(--accent);
     width: 16em;
     height: 16em;
     object-fit: cover;
@@ -68,10 +68,10 @@ p {
 
 .welcome-card-text {
     margin-left: 2em;
-    background-color: var(--color-accent-1);
+    background-color: var(--accent);
     padding: 0.75em 2em;
     border-radius: 0.33em;
-    color: var(--text-on-brand);
+    color: var(--on-accent);
     width: 100%;
 }
 
@@ -122,42 +122,87 @@ p {
 
 .go-to-projects {
     border-color: transparent;
-    background-color: var(--color-accent-1);
-    color: var(--text-on-brand);
+    background-color: var(--accent);
+    color: var(--on-accent);
     text-decoration: none;
     border-radius: 0.33em;
     font-family: 'Segoe UI', Arial, Tahoma, Geneva, Verdana, sans-serif;
     font-weight: 610;
     padding: 1em 2.5em;
+    transition: filter 0.25s ease;
 }
 
-.go-to-projects:hover {
-    background-color: var(--color-brand-purple);
+.go-to-projects:hover,
+.go-to-projects:focus-visible {
+    filter: drop-shadow(0 0 8px var(--accent-glow));
 }
 
 /* Contact Me */
 
 .cm-butt-box {
-    grid-column: 6/8;
-    margin-top: 100px;
+    grid-column: 1/-1;
+    text-align: center;
+    margin-top: 80px;
 }
 
+/* Subtle 3D, modelled on the logo: flat saturated face, a soft
+   highlight along the top edge, gentle shading where it curves away below. */
 .contact-me-home {
-    border-color: transparent;
-    background-color: var(--color-brand-purple);
-    color: var(--text-on-brand);
-    text-decoration: none;
-    border-radius: 0.33em;
+    --btn-face: var(--accent);
+    --btn-light: color-mix(in srgb, var(--btn-face) 75%, white);
+    --btn-dark: color-mix(in srgb, var(--btn-face) 78%, black);
+
+    display: inline-block;
+    padding: 0.65em 1.8em;
+    border-radius: 10px;
     font-family: 'Segoe UI', Arial, Tahoma, Geneva, Verdana, sans-serif;
-    font-weight: 610;
-    padding: 2em;
-    font-size: 3em;
-    display: flex;
-    justify-content: center;  
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--on-accent);
+    text-decoration: none;
+
+    background:
+        /* faint sheen near the top */
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 50%),
+        /* body: slightly lighter on top, slightly deeper at the bottom */
+        linear-gradient(to bottom, var(--btn-light), var(--btn-face) 45%, var(--btn-dark));
+
+    /* Soft, layered shadows only: no hard ledge underneath */
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),     /* rim highlight on the top edge */
+        inset 0 -2px 3px rgba(0, 0, 0, 0.12),         /* curve shading on the bottom edge */
+        0 1px 2px var(--shadow),                      /* contact shadow */
+        0 3px 8px var(--shadow),                      /* soft lift */
+        0 0 0 transparent;                            /* glow layer (shown on hover) */
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.contact-me-home:hover {
-    background-color: var(--color-accent-1);
-    transform: scale(1.025);
-    box-shadow: 0px 0px 12px var(--shadow-strong);
+/* Hover: rises a touch; the shadow spreads and a faint accent glow appears.
+   (Glow is a box-shadow, not a filter, so it doesn't also glow the shadow.) */
+.contact-me-home:hover,
+.contact-me-home:focus-visible {
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.12),
+        0 2px 4px var(--shadow),
+        0 6px 14px var(--shadow),
+        0 0 10px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* Pressed: settles down, shadow tightens */
+.contact-me-home:active {
+    transform: translateY(1px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.12),
+        0 1px 1px var(--shadow),
+        0 1px 3px var(--shadow),
+        0 0 0 transparent;
+}
+
+.contact-me-home:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 6px;
 }

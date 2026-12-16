@@ -9,33 +9,23 @@
 :root {
     color-scheme: light dark;
 
-    /* Brand palette */
-    --color-primary:        #008b8b; /* darkcyan base */
-    --color-primary-dark:   #006666; /* hover / pressed state */
-    --color-primary-deeper: #004c4c; /* footer background */
-    --color-primary-light:  #00aaaa; /* highlights, badges */
-    --color-primary-subtle: #e0f5f5; /* tinted backgrounds */
+    /* Palette, taken from the logos */
+    --color-azure: #008BE2; /* Brilliant Azure (blue logo) */
+    --color-grass: #1BE510; /* Radioactive Grass (green logo) */
+    --color-onyx:  #0E0E0E; /* Onyx */
 
-    /* Neutral palette */
-    --color-ink:            #0d2626; /* near-black with a cyan tint */
-    --color-ink-muted:      #4a7070; /* secondary text */
-    --color-border:         #d0e8e8; /* light borders */
-    --color-surface:        #f4fbfb; /* page / card background */
-    --color-white:          #ffffff;
-
-    --color-accent-1: #008BE2; /* Brilliant Azure */
-    --color-accent-2: #1BE510; /* Radioactive Grass */
-    --color-foundation: #0E0E0E; /* Onyx */
-
-    /* Older site palette (same in both modes: always used under white text) */
-    --color-brand-red:    #C74444;
-    --color-brand-purple: #803985;
-    --color-brand-maroon: #8D0F0F;
+    /* Accent: one colour at a time, matching the logo for the mode:
+       blue in light mode, green in dark mode. */
+    --accent:     light-dark(var(--color-azure), var(--color-grass));
+    --on-accent:  var(--color-onyx);  /* text on accent fills: dark reads well on both */
+    --accent-glow: color-mix(in srgb, var(--accent) 55%, transparent);
+    /* accent used as text: darkened on light backgrounds so it stays readable */
+    --accent-ink: light-dark(color-mix(in srgb, var(--accent) 55%, black), var(--accent));
 
     /* ---------- Semantic colours ---------- */
 
     /* Page and cards */
-    --bg:           light-dark(#F2F4F4, var(--color-foundation));
+    --bg:           light-dark(#F2F4F4, var(--color-onyx));
     --surface:      light-dark(#FFFFFF, #1E1E1E);
     --border:       light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.10));
     --grid-line:    light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.06));
@@ -43,7 +33,6 @@
     /* Text */
     --text:         light-dark(#161818, #F2F2F2);
     --text-muted:   light-dark(#4F5757, #B4B8B8);
-    --text-on-brand: #FFFFFF; /* on the blue / red / purple brand fills */
 
     /* Shadows (just the colour; pair with your own offsets/blur) */
     --shadow:        light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.60));
@@ -51,6 +40,12 @@
 
     /* A light "chip" behind full-colour logos that need a pale backdrop */
     --chip-bg:      light-dark(#F5F6F6, #FAFAFA);
+}
+
+/* No image may be wider than its container, so one oversized image
+   can't stretch the page sideways (and make phones zoom out). */
+img {
+    max-width: 100%;
 }
 
 /* Single-colour artwork that must flip with the theme:

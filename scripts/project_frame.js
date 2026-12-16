@@ -13,7 +13,8 @@ const sources = [
   // Add more URLs as needed
 ];
 
-let currentIndex = 0;
+// Start from whichever card the iframe is showing on load
+let currentIndex = Math.max(0, sources.indexOf(iframe.getAttribute('src')));
 
 // Function to update the iframe src
 function updateIframeSrc() {

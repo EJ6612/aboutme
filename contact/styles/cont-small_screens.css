@@ -68,7 +68,7 @@
         grid-column: 1;
         grid-row: 3;
         display: grid;
-        grid-template-rows: 200px 100px;
+        grid-template-rows: auto auto; /* fixed heights let long text overflow */
     }
     
     .name-message {
@@ -80,8 +80,8 @@
     }
 
     .socialize a img {
-        width: 50px;
-        margin: 0.25em 5px;
+        width: 40px;
+        margin: 0.25em 4px;
     }
 }
 

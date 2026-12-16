@@ -40,7 +40,7 @@
     }
 
     .welcome-card-photo {
-        border: 1em solid var(--color-brand-purple);
+        border: 1em solid var(--accent);
         width: 16em;
         height: 16em;
         object-fit: cover;
@@ -76,14 +76,7 @@
     }
 
     .cm-butt-box {
-        text-align: center;
-        grid-column: 3/11;
-        margin-top: 60px;
-    }
-
-    .contact-me-home {
-        font-size: 1.75em;
-        padding: 1.25em;
+        margin-top: 48px;
     }
 }
 
@@ -101,16 +94,6 @@
     .topnav a:hover {
         background-color: #1B7ECC;
         color: white;
-    }
-
-    .cm-butt-box {
-        text-align: center;
-        margin-top: 100px;
-    }
-
-    .contact-me-home {
-        font-size: 1.25em;
-        padding: 1.65em 2.5em;
     }
 }
 
