@@ -53,8 +53,8 @@ header {
 
 /* Footer */
 footer {
-    background-color: #C74444;
-    color: white;
+    background-color: var(--color-brand-red);
+    color: var(--text-on-brand);
     padding: 25px 50px;
     margin-top: 100px;
     display: flex;

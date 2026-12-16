@@ -7,11 +7,11 @@
 body {
   font-family: Arial, sans-serif;
   background:
-    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
-    #111;
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    var(--bg);
   background-size: 40px 40px;
-  color: white;
+  color: var(--text);
   min-height: 200vh;
 }
 

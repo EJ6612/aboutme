@@ -5,10 +5,12 @@
    ========================================================== */
 
 :root {
-  --header-bg: rgba(2, 12, 1, 0.45);
+  /* light-dark(<light>, <dark>): follows the system setting (see root.css) */
+  --header-bg: light-dark(rgba(255, 255, 255, 0.60), rgba(2, 12, 1, 0.45));
+  --header-text: var(--text, light-dark(#161818, #F2F2F2));
   --header-blur: 20px;
-  --header-line: rgba(255, 255, 255, 0.08);
-  --header-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --header-line: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.08));
+  --header-shadow: 0 10px 30px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.45));
   --header-gap: 16px;        /* space between the floating bar and the screen edge */
   --header-max-width: 760px;
   --logo-width: 150px;
@@ -18,6 +20,8 @@
   /* Accent follows the logo (header.js sets data-theme on <html>) */
   --accent: var(--color-accent-2, #1BE510);
   --accent-glow: color-mix(in srgb, var(--accent) 55%, transparent);
+  /* accent as text: darkened on light backgrounds so it stays readable */
+  --accent-ink: light-dark(color-mix(in srgb, var(--accent) 55%, black), var(--accent));
 }
 
 :root[data-theme="green"] { --accent: var(--color-accent-2, #1BE510); }
@@ -95,7 +99,7 @@ site-header *::after {
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  color: white;
+  color: var(--header-text);
   text-decoration: none;
   font-size: 1.1rem;
   font-weight: 500;
@@ -104,14 +108,14 @@ site-header *::after {
 
 .sh-link:hover,
 .sh-link:focus-visible {
-  color: var(--accent);
+  color: var(--accent-ink);
   /* one drop-shadow glows text and icon together */
   filter: drop-shadow(0 0 6px var(--accent-glow));
 }
 
 /* Page you're on */
 .sh-link[aria-current="page"] {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .sh-link:focus-visible,

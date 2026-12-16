@@ -50,7 +50,7 @@
     }
 
     .welcome-card-photo {
-        border: 1em solid #8F3985;
+        border: 1em solid var(--color-brand-purple);
         width: 16em;
         height: 16em;
         object-fit: cover;
@@ -63,7 +63,7 @@
         padding: 0;
         border-radius: 0;
         margin: 0 2.5em;
-        color: black;
+        color: var(--text);
     }
 
     .welcome-card-text h2 {
@@ -91,7 +91,7 @@
         padding: 0.25em 1.5em;
         border-radius: 0.33em;
         margin: 1em 0px;
-        color: white;
+        color: var(--text-on-brand);
         width: 100%;
     }
 

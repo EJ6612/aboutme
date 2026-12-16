@@ -1,16 +1,7 @@
-  :root {
-    /* change the values below to your colors from your palette */
-    --primary-color: #008BE2; /* Brilliant Azure */
-    --secondary-color: #C74444;
-    --accent1-color: #803985;
-    --accent2-color: #1e1e1e;
-
-    --background-color: #0E0E0E; /* Onyx */
-}  
-
 /* General Page */
 body {
-    background-color: var(--background-color);
+    background-color: var(--bg);
+    color: var(--text);
     margin: 0;
     padding: 0;
     margin-top: -0.55em;
@@ -40,8 +31,8 @@ p {
 {
     grid-column: 5/9;
     border-color: transparent;
-    background-color: rgb(141, 15, 15);
-    color: white;
+    background-color: var(--color-brand-maroon);
+    color: var(--text-on-brand);
     text-decoration: none;
     border-radius: 0.33em;
     font-family: 'Segoe UI', Arial, Tahoma, Geneva, Verdana, sans-serif;
@@ -67,7 +58,7 @@ p {
 }
 
 .welcome-card-photo {
-    border: 1em solid var(--accent1-color);
+    border: 1em solid var(--color-brand-purple);
     width: 16em;
     height: 16em;
     object-fit: cover;
@@ -77,10 +68,10 @@ p {
 
 .welcome-card-text {
     margin-left: 2em;
-    background-color: var(--primary-color);
+    background-color: var(--color-accent-1);
     padding: 0.75em 2em;
     border-radius: 0.33em;
-    color: white;
+    color: var(--text-on-brand);
     width: 100%;
 }
 
@@ -101,9 +92,9 @@ p {
     padding: 0.25em 1.5em;
     border-radius: 0.33em;
     margin: 1em 0px;
-    color: white;
+    color: var(--text-on-brand);
     width: 100%;
-    box-shadow: 0px 0px 12px rgb(30, 30, 30, 0.5);
+    box-shadow: 0px 0px 12px var(--shadow);
 }
 
 .intro-card-text p {
@@ -112,35 +103,36 @@ p {
 
 .intro-card-text:hover {
     transform: scale(1.015);
-    box-shadow: 0px 1px 10px rgb(20, 20, 20);
+    box-shadow: 0px 1px 10px var(--shadow-strong);
 }
 
 #creative {
     grid-column: 2;
-    background-color: var(--accent2-color);
+    background-color: var(--surface);
+    color: var(--text);
 }
 
 #fun {
     grid-column: 4;
-    background-color: var(--accent1-color);
+    background-color: var(--color-brand-purple);
 }
 
 #personal {
     grid-column: 2;
-    background-color: var(--primary-color);
+    background-color: var(--color-accent-1);
 }
 
 #sociable {
     grid-column: 4;
-    background-color: var(--secondary-color);
+    background-color: var(--color-brand-red);
 }
 
 /* Projects Card (Homepage) */
 .projects-card {
     grid-column: 2/12;
     margin-top: 2em;
-    background-color: var(--accent2-color);
-    color: white;
+    background-color: var(--surface);
+    color: var(--text);
     padding: 0.25em 1.5em;
     border-radius: 0.33em;   
     margin: 1em auto;
@@ -161,7 +153,7 @@ p {
 }
 
 .project-button {
-    color: white;
+    color: var(--text);
     background-color: transparent;
     border-color: transparent;
     border-radius: 0.33em;
@@ -178,8 +170,8 @@ p {
 
 .go-to-projects {
     border-color: transparent;
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--color-accent-1);
+    color: var(--text-on-brand);
     text-decoration: none;
     border-radius: 0.33em;
     font-family: 'Segoe UI', Arial, Tahoma, Geneva, Verdana, sans-serif;
@@ -188,7 +180,7 @@ p {
 }
 
 .go-to-projects:hover {
-    background-color: var(--accent1-color);
+    background-color: var(--color-brand-purple);
 }
 
 /* Contact Me */
@@ -200,8 +192,8 @@ p {
 
 .contact-me-home {
     border-color: transparent;
-    background-color: var(--accent1-color);
-    color: white;
+    background-color: var(--color-brand-purple);
+    color: var(--text-on-brand);
     text-decoration: none;
     border-radius: 0.33em;
     font-family: 'Segoe UI', Arial, Tahoma, Geneva, Verdana, sans-serif;
@@ -213,7 +205,7 @@ p {
 }
 
 .contact-me-home:hover {
-    background-color: var(--primary-color);
+    background-color: var(--color-accent-1);
     transform: scale(1.025);
-    box-shadow: 0px 0px 12px rgba(22, 22, 22);
+    box-shadow: 0px 0px 12px var(--shadow-strong);
 }

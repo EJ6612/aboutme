@@ -12,14 +12,14 @@
 
 /* Styles for the modal content */
 #modalContent {
-    background-color: #1e1e1e;
-    color: white;
+    background-color: var(--surface);
+    color: var(--text);
     max-width: 70%;
     height: 90%;
     margin: 20px auto;
     padding: 20px;
     border-radius: 0.33em;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 10px var(--shadow);
 }
 
 /* Style for the close button (X) */
@@ -42,7 +42,7 @@
         margin: 20px auto;
         padding: 20px;
         border-radius: 0.33em;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 0 10px var(--shadow);
     }
 
     #pdf-view {
