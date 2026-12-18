@@ -11,12 +11,13 @@
 
     /* Palette, taken from the logos */
     --color-azure: #008BE2; /* Brilliant Azure (blue logo) */
-    --color-grass: #1BE510; /* Radioactive Grass (green logo) */
+    --color-grass: #1BE510; /* Radioactive Grass (green logo), not used right now */
     --color-onyx:  #0E0E0E; /* Onyx */
 
-    /* Accent: one colour at a time, matching the logo for the mode:
-       blue in light mode, green in dark mode. */
-    --accent:     light-dark(var(--color-azure), var(--color-grass));
+    /* Accent: matches the logo. Blue in both light and dark mode.
+       (For a green dark mode, change the second value to var(--color-grass)
+       and the dark logo in scripts/header.js back to the green one.) */
+    --accent:     light-dark(var(--color-azure), var(--color-azure));
     --on-accent:  var(--color-onyx);  /* text on accent fills: dark reads well on both */
     --accent-glow: color-mix(in srgb, var(--accent) 55%, transparent);
     /* accent used as text: darkened on light backgrounds so it stays readable */

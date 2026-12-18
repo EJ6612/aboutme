@@ -8,13 +8,14 @@
      <site-header></site-header>
 
    The logo follows the visitor's light/dark setting, like the accent
-   colour in styles/root.css (--accent): blue in light, green in dark.
+   colour in styles/root.css (--accent). Both modes use the blue logo for now;
+   the green one is images/signatures/signature_new_logo_retro.png.
    ========================================================== */
 
 // Logo for each colour mode (swapped by <picture>, no JavaScript needed)
 const SITE_LOGOS = {
   light: "/images/signatures/signature_new_logo_retro_blue.png",
-  dark: "/images/signatures/signature_new_logo_retro.png",
+  dark: "/images/signatures/signature_new_logo_retro_blue.png",
 };
 
 // Links either side of the logo

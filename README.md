@@ -17,7 +17,7 @@ Plain HTML, CSS and JavaScript, served by GitHub Pages (no build step).
 | `projects/styles/`, `contact/styles/` | Page-specific layout |
 
 Light and dark mode follow the visitor's system setting. The accent is blue in
-light mode and green in dark mode (`--accent` in `root.css`).
+both modes (`--accent` in `root.css`).
 
 To preview locally, serve the folder from its root (root-relative paths like
 `/styles/...` need it), for example `python3 -m http.server 8000`.
