@@ -13,7 +13,9 @@
     <link type="text/css" rel="stylesheet" href="styles/small_screens_style.css" >
     <link type="text/css" rel="stylesheet" href="styles/nav_footer_styles.css" >
     <link type="text/css" rel="stylesheet" href="/styles/header.css" >
+    <link type="text/css" rel="stylesheet" href="/styles/neon.css" >
     <script src="/scripts/header.js"></script>
+    <script src="/scripts/neon.js" defer></script>
     <title>Elijah Dodge</title>
     <link rel="shortcut icon" type="image/x-icon" href="images/icons/face_icon.png">
 </head>
@@ -22,107 +24,74 @@
   <div id="content">
     <site-header></site-header>
 
-    <main class="main-content">
-
-      <div class="welcome-card">
-        <div class="welcome-card-content">
-            <section class="welcome-card-text">
-                <h2>I am Elijah Dodge.</h2>
-                <p>Since childhood, I've had a passion for software and new technology. At every chance I could get, 
-                  I would eagerly try out the newest gadgets and learn how they work. I am still very much that person 
-                  today- and I love to use that passion to continue to gain experience and help others.
-                </p>
-                <p>This website is to showcase my personality and accomplishments. As I continue to learn cool new things, 
-                  both the site and projects will become more fun-vanced.
-                 
-                </p>
-                </section>
-        </div>
-      </div>
-
-    
-      <div class="projects-card">
-        <div>
-          <h1>Projects</h1>
-          <p>See the various projects that I have worked on. Each individual project has 
-            taught me important principles that, collectively, have led me to where I am now.
+    <main class="home">
+      <section class="hero">
+        <h1 class="neon-text flicker">I am Elijah Dodge.</h1>
+        <div class="hud reveal">
+          <p>Since childhood, I've had a passion for software and new technology. At every chance I could get, 
+            I would eagerly try out the newest gadgets and learn how they work. I am still very much that person 
+            today- and I love to use that passion to continue to gain experience and help others.
           </p>
-          <section class="project-carousel" data-start="1">
-            <button class="carousel-arrow carousel-prev" type="button"><img class="invert-in-light" src="images/left-arrow.png" alt="see previous (button)"></button>
-
-            <div class="carousel-track" tabindex="0">
-              <article class="project-slide">
-                <div class="slide-text">
-                  <h2>Uplift Link</h2>
-                  <p>BYU-I 2024 Hackathon project. Built in .NET MAUI.</p>
-                </div>
-                <div class="slide-media">
-                  <img class="slide-screenshot" src="projects/images/upliftLink/screenshot_UL.jpg" alt="screenshot of Uplift Link running on an iOS emulator" loading="lazy">
-                  <div class="slide-links">
-                    <a href="https://github.com/EJ6612/UpliftLink" target="_blank" rel="noopener">
-                      <img class="invert-in-light" src="projects/images/github-mark-white.png" alt="GitHub logo">
-                    </a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-slide">
-                <div class="slide-text">
-                  <h2>easEquations</h2>
-                  <p>A project that I began in high school after a teacher said that if 
-                    we coded our own app, we could use it on the math final. Over time
-                    it evolved into a bit of a sandbox of where I played around with UI 
-                    via XAML, classes in C#, and other features that seemed fun to try.
-                    For a while, I have considered this my 'flagship' app.</p>
-                </div>
-                <div class="slide-media">
-                  <img class="slide-screenshot" src="projects/images/easEquations/ss1_2.3.1.png" alt="screenshot of the Windows easEquations app">
-                  <div class="slide-links">
-                    <a href="https://apps.microsoft.com/store/detail/easequations-math-made-easy/9PL68PBZLGR5?hl=en-us&gl=us" target="_blank" rel="noopener">
-                      <img src="projects/images/Microsoft_Store_icon.png" alt="Microsoft Store logo">
-                    </a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-slide">
-                <div class="slide-text">
-                  <h2>Silent Inquisition</h2>
-                  <p>First published game. Worked with a small team in high school as a final project during my time at Sno-Isle Tech. Built for Windows 8.1,
-                    coded with the Unity Engine in C#.</p>
-                </div>
-                <div class="slide-media">
-                  <img class="slide-screenshot" src="projects/images/silentinq/screenshot.jpeg" alt="screenshot of the Windows easEquations app" loading="lazy">
-                  <div class="slide-links">
-                    <a href="https://apps.microsoft.com/store/detail/silent-inquisition/9P9GT070GNZX?hl=en-us&gl=us" target="_blank" rel="noopener">
-                      <img src="projects/images/Microsoft_Store_icon.png" alt="Microsoft Store logo">
-                    </a>
-                    <a href="https://github.com/EJ6612/silentinquisition" target="_blank" rel="noopener">
-                      <img class="invert-in-light" src="projects/images/github-mark-white.png" alt="git logo">
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <button class="carousel-arrow carousel-next" type="button"><img class="invert-in-light" src="images/right-arrow.png" alt="see next (button)"></button>
-
-            <div class="carousel-dots"></div>
-          </section>
-          <script src="scripts/project_carousel.js"></script>
-          
-          <div class="gtp">
-              <a class="go-to-projects" href="projects/index.html">See more Projects</a>
-            </div>
+          <p>This website is to showcase my personality and accomplishments. As I continue to learn cool new things, 
+            both the site and projects will become more fun-vanced.
+          </p>
         </div>
-      </div>     
-    
-      <div class="cm-butt-box">
-        <a class="contact-me-home" href="./contact/">Contact Me!</a>
-      </div>
+      </section>
 
-      <!--<button id="openModalBtn">Open Final Report</button>-->
+      <section>
+        <h2 class="section-title neon-text flicker">Projects</h2>
+        <p class="section-intro">See the various projects that I have worked on. Each individual project has 
+          taught me important principles that, collectively, have led me to where I am now.
+        </p>
 
+        <div class="project-grid">
+          <article class="hud project reveal">
+            <img class="shot" src="projects/images/upliftLink/screenshot_UL.jpg" alt="screenshot of Uplift Link running on an iOS emulator" loading="lazy">
+            <h3>Uplift Link</h3>
+            <p>BYU-I 2024 Hackathon project. Built in .NET MAUI.</p>
+            <div class="links">
+              <a href="https://github.com/EJ6612/UpliftLink" target="_blank" rel="noopener">
+                <img class="invert-in-light" src="projects/images/github-mark-white.png" alt="GitHub logo">
+              </a>
+            </div>
+          </article>
+
+          <article class="hud project reveal">
+            <img class="shot" src="projects/images/easEquations/ss1_2.3.1.png" alt="screenshot of the Windows easEquations app" loading="lazy">
+            <h3>easEquations</h3>
+            <p>A project that I began in high school after a teacher said that if 
+              we coded our own app, we could use it on the math final. Over time
+              it evolved into a bit of a sandbox of where I played around with UI 
+              via XAML, classes in C#, and other features that seemed fun to try.
+              For a while, I have considered this my 'flagship' app.</p>
+            <div class="links">
+              <a href="https://apps.microsoft.com/store/detail/easequations-math-made-easy/9PL68PBZLGR5?hl=en-us&gl=us" target="_blank" rel="noopener">
+                <img src="projects/images/Microsoft_Store_icon.png" alt="Microsoft Store logo">
+              </a>
+            </div>
+          </article>
+
+          <article class="hud project reveal">
+            <img class="shot" src="projects/images/silentinq/screenshot.jpeg" alt="screenshot of the Windows easEquations app" loading="lazy">
+            <h3>Silent Inquisition</h3>
+            <p>First published game. Worked with a small team in high school as a final project during my time at Sno-Isle Tech. Built for Windows 8.1,
+              coded with the Unity Engine in C#.</p>
+            <div class="links">
+              <a href="https://apps.microsoft.com/store/detail/silent-inquisition/9P9GT070GNZX?hl=en-us&gl=us" target="_blank" rel="noopener">
+                <img src="projects/images/Microsoft_Store_icon.png" alt="Microsoft Store logo">
+              </a>
+              <a href="https://github.com/EJ6612/silentinquisition" target="_blank" rel="noopener">
+                <img class="invert-in-light" src="projects/images/github-mark-white.png" alt="git logo">
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="actions reveal">
+        <a class="btn" href="projects/">See more Projects</a>
+        <a class="btn" href="contact/">Contact Me!</a>
+      </section>
     </main>
 
     <div id="footer"></div>

@@ -1,0 +1,380 @@
+/* ==========================================================
+   Neon theme: shared page styles. Load after the page's own CSS.
+   Tokens (--neon-core, --glow-*, --panel-bg, --grid-colour, --scanline)
+   live in root.css. The background layers (.neon-horizon, .neon-crt)
+   and scroll reveal are added by /scripts/neon.js.
+   ========================================================== */
+
+/* The page colour sits on <html> so the fixed background layers
+   (negative z-index) can show through a transparent <body>. */
+html {
+    background: var(--bg);
+}
+
+body {
+    background: transparent;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+}
+
+/* ---------- Background: horizon grid ---------- */
+.neon-horizon {
+    position: fixed;
+    inset: auto 0 0;
+    height: 48vh;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to top, black 10%, transparent 95%);
+    mask-image: linear-gradient(to top, black 10%, transparent 95%);
+}
+
+.neon-horizon::before {
+    content: "";
+    position: absolute;
+    inset: 0 -50%;
+    background:
+        linear-gradient(var(--grid-colour) 1px, transparent 1px) 0 0 / 100% 44px,
+        linear-gradient(90deg, var(--grid-colour) 1px, transparent 1px) 0 0 / 44px 100%;
+    transform: perspective(260px) rotateX(62deg);
+    transform-origin: bottom;
+}
+
+/* Glowing horizon line */
+.neon-horizon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: var(--accent);
+    box-shadow: var(--glow-lg);
+    opacity: 0.6;
+}
+
+/* ---------- Overlay: CRT scanlines and vignette ---------- */
+.neon-crt {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(to bottom, transparent 0 2px, var(--scanline) 2px 3px),
+        radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.35));
+}
+
+@media (prefers-color-scheme: light) {
+    .neon-crt {
+        background: repeating-linear-gradient(to bottom, transparent 0 2px, var(--scanline) 2px 3px);
+    }
+}
+
+/* ---------- Building blocks ---------- */
+.neon-text {
+    color: var(--neon-core);
+    text-shadow: var(--glow-md);
+}
+
+/* See-through glowing panel */
+.hud {
+    position: relative;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-line);
+    border-radius: 4px;
+    padding: 28px 32px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 10px 30px var(--shadow), inset 0 0 18px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+/* Neon outline button: fills with the accent on hover */
+.btn {
+    display: inline-block;
+    padding: 0.75em 1.8em;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--neon-core);
+    border: 1.5px solid var(--accent);
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+    text-shadow: var(--glow-sm);
+    box-shadow: var(--glow-sm), inset 0 0 8px color-mix(in srgb, var(--accent) 18%, transparent);
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+    background: var(--accent);
+    color: var(--on-accent);
+    text-shadow: none;
+    box-shadow: var(--glow-lg);
+    outline: none;
+}
+
+/* ---------- Motion ---------- */
+
+/* Flicker on at load, like a tube warming up */
+@keyframes neon-flicker {
+    0%                            { opacity: 0; }
+    18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+    20%, 24%, 55%                 { opacity: 0.25; }
+}
+
+.flicker {
+    animation: neon-flicker 1.6s linear 0.2s both;
+}
+
+/* Fade up into view (html.neon-js is set by neon.js, so without
+   JavaScript nothing is left hidden) */
+html.neon-js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+html.neon-js .reveal.in {
+    opacity: 1;
+    transform: none;
+}
+
+/* ==========================================================
+   Home page
+   ========================================================== */
+.home {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    display: grid;
+    gap: 56px;
+}
+
+.home p {
+    margin: 0 0 0.9em;
+    line-height: 1.5;
+}
+
+.home .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    margin: 0.2em 0 0.4em;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 0 0.4em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.section-intro {
+    margin-bottom: 1.4em !important;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+}
+
+.project {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.project:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 34px var(--shadow), var(--glow-sm);
+}
+
+.project .shot {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 2px;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.project h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--neon-core);
+    text-shadow: var(--glow-sm);
+}
+
+.project p {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.links {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.links img {
+    display: block;
+    height: 30px;
+    width: auto;
+    opacity: 0.85;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.links a:hover img,
+.links a:focus-visible img {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .home {
+        padding: 24px 16px 40px;
+        gap: 40px;
+    }
+
+    .home .hud {
+        padding: 20px;
+    }
+}
+
+/* ==========================================================
+   Projects page (existing markup, restyled)
+   ========================================================== */
+.projects-title h1 {
+    color: var(--neon-core);
+    text-shadow: var(--glow-md);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.project-card-individual {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-line);
+    border-radius: 4px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 10px 30px var(--shadow), inset 0 0 18px color-mix(in srgb, var(--accent) 8%, transparent);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card-individual:hover {
+    border-color: var(--accent);
+    box-shadow: 0 14px 34px var(--shadow), var(--glow-sm);
+}
+
+.project-card-individual .title h1 {
+    color: var(--neon-core);
+    text-shadow: var(--glow-sm);
+}
+
+.project-card-individual .project-screenshot {
+    border-radius: 2px;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    box-shadow: 0 6px 18px var(--shadow);
+}
+
+.project-card-individual .project-links img {
+    transition: filter 0.2s ease;
+}
+
+.project-card-individual .project-links a:hover img,
+.project-card-individual .project-links a:focus-visible img {
+    filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+/* ==========================================================
+   Contact page (existing markup, restyled)
+   ========================================================== */
+.contact-card-individual {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-line);
+    border-radius: 4px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 10px 30px var(--shadow), inset 0 0 18px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.contact-card-individual h1 {
+    color: var(--neon-core);
+    text-shadow: var(--glow-md);
+}
+
+.contact-card-individual #elijah-random {
+    border-radius: 2px;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.socialize {
+    border: 1px solid var(--panel-line);
+    border-radius: 4px;
+    box-shadow: var(--glow-sm);
+}
+
+.socialize a img {
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.socialize a:hover img,
+.socialize a:focus-visible img {
+    transform: translateY(-1px);
+    filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+/* ==========================================================
+   Footer: a lit edge on top, like the header's bottom line
+   ========================================================== */
+footer {
+    position: relative;
+    border-top: none;
+}
+
+footer::before {
+    content: "";
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent) 25%, var(--accent) 75%, transparent);
+    box-shadow: var(--glow-sm);
+    opacity: 0.7;
+}
+
+/* ---------- Reduced motion: no flicker, no fade-ins ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .flicker {
+        animation: none !important;
+    }
+
+    html.neon-js .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .project,
+    .btn {
+        transition: none;
+    }
+}

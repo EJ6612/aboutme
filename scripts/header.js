@@ -61,3 +61,10 @@ class SiteHeader extends HTMLElement {
 }
 
 customElements.define("site-header", SiteHeader);
+
+// Desktop header shrinks once the page is scrolled a little (styles in header.css)
+{
+  const markScrolled = () => document.documentElement.classList.toggle("sh-scrolled", window.scrollY > 40);
+  window.addEventListener("scroll", markScrolled, { passive: true });
+  markScrolled();
+}
