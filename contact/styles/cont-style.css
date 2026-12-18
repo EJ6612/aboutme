@@ -1,27 +1,103 @@
-.contact-card-individual {
-    display: grid;
-    background-color: var(--surface);
-    margin: 1.25em 0px;
-    border-radius: 0.5em;
-    padding: 2em;
-    color: var(--text);    
+/* ==========================================================
+   Contact page layout. The card's neon look (panel, glowing name,
+   photo frame) comes from /styles/neon.css.
+   ========================================================== */
+
+.contact-page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
 }
 
+.contact-card-individual {
+    display: grid;
+    grid-template-columns: minmax(220px, 320px) 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 32px;
+    color: var(--text);
+}
+
+.photo-left img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.name-message h1 {
+    font-size: 2.2rem;
+    margin: 0 0 0.5em;
+}
+
+.name-message p {
+    margin: 0 0 0.8em;
+}
+
+/* ---------- Contact links: neon icon tiles ---------- */
 .socialize {
-    grid-row: 2;
-    background-color: var(--chip-bg);
-    border: 1px solid var(--border);
-    border-radius: 0.33em;
-    width: fit-content;
-    height: fit-content;
-    align-content: center;
-    box-shadow: 0px 0px 10px var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 1.4em;
 }
 
 .socialize a {
-    text-decoration: none;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-line);
+    box-shadow: inset 0 0 10px color-mix(in srgb, var(--accent) 8%, transparent);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-#navbar-current {
-    color: white;
+.socialize a:hover,
+.socialize a:focus-visible {
+    border-color: var(--accent);
+    box-shadow: var(--glow-sm), inset 0 0 10px color-mix(in srgb, var(--accent) 15%, transparent);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.socialize img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* ---------- Phones and narrow tablets: stack the card ---------- */
+@media (max-width: 720px) {
+    .contact-page {
+        padding: 24px 16px 40px;
+    }
+
+    .contact-card-individual {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 20px;
+    }
+
+    .photo-left {
+        width: min(100%, 300px);
+        justify-self: center;
+    }
+
+    .name-message h1 {
+        font-size: 1.9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .socialize a {
+        transition: none;
+    }
+
+    .socialize a:hover,
+    .socialize a:focus-visible {
+        transform: none;
+    }
 }
