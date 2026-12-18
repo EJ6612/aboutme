@@ -1,19 +1,54 @@
+/* ==========================================================
+   Projects page layout.
+   The cards' neon look (panel, glow, screenshot frame) comes
+   from /styles/neon.css; this file only arranges them.
+   ========================================================== */
+
+.projects-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+    display: grid;
+    gap: 32px;
+}
+
+.projects-title h1 {
+    margin: 0.3em 0 0;
+    text-align: center;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+}
+
+/* ---------- One project card ---------- */
 .project-card-individual {
-    grid-column: 2/12;
-    background-color: var(--surface);
-    margin: 1.25em 0px;
-    border-radius: 0.33em;
-    padding: 2em;
+    padding: 32px;
     color: var(--text);
 }
 
-#navbar-current {
-    color: white;
+/* Text on the left, screenshot on the right */
+.card-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
 }
 
-.text-left {
-    grid-column: 1;
-    align-self: center;
+/* Project icon beside its name */
+.title {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.title img {
+    width: 100px;
+    height: auto;
+    flex-shrink: 0;
+    border-radius: 0.33em;
+}
+
+.project-title {
+    margin: 0;
+    font-size: 2rem;
 }
 
 .text-left p {
@@ -21,47 +56,56 @@
     text-indent: 40px;
 }
 
-.title {
-    display: grid;
-    grid-template-columns: 100px 20px 1fr;
-}
-
-.title img {
-    width: 100px;
-}
-
-.title h1 {
-    grid-column: 3;
-    align-self: center;
-}
-
-.title img {
-    border-radius: 0.33em;
-}
-
-.content-right {
-    grid-column: 3;
-    margin-top: 35px;
-    align-self: center;
-}
-
 .project-screenshot {
+    display: block;
     width: 100%;
-    border-radius: 0.5em;
-    box-shadow: 0px 0px 15px var(--shadow-strong);
 }
 
-.projects-title {
-    grid-column: 5/9;
-    font-size: 28px;
-}
-
-.projects-title h1 {
+/* Store / GitHub badges under the card */
+.project-links {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-top: 32px;
 }
 
-/* CSE 210 Card Specifics */
-#cse210-title {
-    grid-column: 3;
+.project-links img {
+    display: block;
+    height: 60px;
+    width: auto;
+}
+
+/* ---------- Phones and narrow tablets: stack text above the screenshot ---------- */
+@media (max-width: 768px) {
+    .projects-page {
+        padding: 24px 16px 40px;
+        gap: 24px;
+    }
+
+    .project-card-individual {
+        padding: 20px;
+    }
+
+    .card-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .title img {
+        width: 72px;
+    }
+
+    .project-title {
+        font-size: 1.6rem;
+    }
+
+    .project-links {
+        gap: 28px;
+        margin-top: 20px;
+    }
+
+    .project-links img {
+        height: 50px;
+    }
 }

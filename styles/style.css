@@ -1,22 +1,20 @@
-/* General Page */
+/* ==========================================================
+   Base page styles shared by every page.
+   Load order on each page:
+     root.css (tokens) -> style.css (base) -> page CSS + footer.css ->
+     header.css -> neon.css (theme, last so it wins)
+   ========================================================== */
+
+html,
 body {
-    background-color: var(--bg);
-    color: var(--text);
     margin: 0;
     padding: 0;
-    margin-top: -0.55em;
 }
 
-html {
-    margin: 0;
-}
-
-.main-content {
-    max-width: 1400px;
-    margin: 0 auto;
-    margin-top: 50px;
-    display: grid;    /*  | 1 | 2   3 | 4   5 | 6   7 | 8   9 | 10 11 | 12 */
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+body {
+    color: var(--text);
+    /* The page colour itself is on <html> (see neon.css), so the
+       fixed background grid can show through a transparent body. */
 }
 
 h1, h2, h3, h4 {

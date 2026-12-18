@@ -15,10 +15,6 @@ body {
     background: transparent;
 }
 
-h1, h2, h3 {
-    font-family: var(--font-display);
-}
-
 /* ---------- Background: horizon grid ---------- */
 .neon-horizon {
     position: fixed;
@@ -283,7 +279,7 @@ html.neon-js .reveal.in {
     box-shadow: 0 14px 34px var(--shadow), var(--glow-sm);
 }
 
-.project-card-individual .title h1 {
+.project-card-individual .project-title {
     color: var(--neon-core);
     text-shadow: var(--glow-sm);
 }
@@ -323,26 +319,6 @@ html.neon-js .reveal.in {
 .contact-card-individual #elijah-random {
     border-radius: 2px;
     border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-}
-
-/* ==========================================================
-   Footer: a lit edge on top, like the header's bottom line
-   ========================================================== */
-footer {
-    position: relative;
-    border-top: none;
-}
-
-footer::before {
-    content: "";
-    position: absolute;
-    left: 6%;
-    right: 6%;
-    top: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--accent) 25%, var(--accent) 75%, transparent);
-    box-shadow: var(--glow-sm);
-    opacity: 0.7;
 }
 
 /* ---------- Reduced motion: no flicker, no fade-ins ---------- */
