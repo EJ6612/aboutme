@@ -188,21 +188,23 @@ site-header *::after {
   mask: var(--icon) center / contain no-repeat;
 }
 
-/* ---------- Flicker on at load, left to right ---------- */
+/* ---------- Flicker on at load, left to right ----------
+   Only on the first page opened in a browser tab: header.js adds
+   html.sh-intro then, and not on later navigations in that tab. */
 @keyframes sh-flicker {
   0%                              { opacity: 0; }
   18%, 22%, 25%, 53%, 57%, 100%   { opacity: 1; }
   20%, 24%, 55%                   { opacity: 0.25; }
 }
 
-.sh-link,
-.sh-logo {
+html.sh-intro .sh-link,
+html.sh-intro .sh-logo {
   animation: sh-flicker 1.6s linear both;
 }
 
-.sh-left .sh-link  { animation-delay: 0.1s; }
-.sh-logo           { animation-delay: 0.35s; }
-.sh-right .sh-link { animation-delay: 0.6s; }
+html.sh-intro .sh-left .sh-link  { animation-delay: 0.1s; }
+html.sh-intro .sh-logo           { animation-delay: 0.35s; }
+html.sh-intro .sh-right .sh-link { animation-delay: 0.6s; }
 
 /* ---------- Desktop: shrink once scrolled (html.sh-scrolled set by header.js) ---------- */
 @media (min-width: 769px) {

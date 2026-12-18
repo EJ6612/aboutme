@@ -31,6 +31,18 @@ function normalizePath(path) {
   return path.endsWith("/") ? path : path + "/";
 }
 
+// Header flickers on only for the first page opened in this browser tab.
+// Runs before the page is drawn, so later pages never show a flicker at all.
+// sessionStorage lasts until the tab is closed; if it's blocked, the flicker just plays.
+{
+  let firstPageInTab = true;
+  try {
+    firstPageInTab = !sessionStorage.getItem("sh-intro-played");
+    sessionStorage.setItem("sh-intro-played", "1");
+  } catch (e) { /* storage unavailable: treat as first page */ }
+  if (firstPageInTab) document.documentElement.classList.add("sh-intro");
+}
+
 class SiteHeader extends HTMLElement {
   connectedCallback() {
     if (this.hasAttribute("data-rendered")) return;
