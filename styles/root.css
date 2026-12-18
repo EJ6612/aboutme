@@ -39,13 +39,21 @@
     --shadow-strong: light-dark(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.85));
 
     /* A light "chip" behind full-colour logos that need a pale backdrop */
-    --chip-bg:      light-dark(#F5F6F6, #FAFAFA);
+    /* Type: Exo 2 for headings and UI, Crimson Pro for reading text */
+  --font-display: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-body: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+
+  --chip-bg:      light-dark(#F5F6F6, #FAFAFA);
 }
 
 /* No image may be wider than its container, so one oversized image
    can't stretch the page sideways (and make phones zoom out). */
 img {
     max-width: 100%;
+}
+
+body {
+    font-family: var(--font-body);
 }
 
 /* Single-colour artwork that must flip with the theme:

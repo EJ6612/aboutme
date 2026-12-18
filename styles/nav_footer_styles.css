@@ -1,7 +1,7 @@
 /* NavBar */
 header {
     background-color: #1e1e1e;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-display);
     display: grid;
     grid-template-columns: 150px auto;
     border-radius: 15px;
@@ -62,7 +62,7 @@ footer {
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-display);
 }
 
 footer p {
