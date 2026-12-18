@@ -302,6 +302,207 @@
       }
     }
 
+    /* ---------- Header style variants (chosen in the Effects panel) ----------
+       html[data-header] holds one or more style names (space-separated, matched
+       with ~=), so styles can be combined; "hud" is the style above.
+       Bar-shape variants are desktop-only: on phones the bar stays the bottom bar. */
+
+    @media (min-width: 769px) {
+      /* 1. Edge-lit glass: no border, one glowing line along the bottom edge */
+      html[data-header~="edge"] .sh-bar {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px var(--shadow);
+      }
+
+      html[data-header~="edge"] .sh-bar::after {
+        content: "";
+        position: absolute;
+        left: 6%;
+        right: 6%;
+        bottom: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, transparent, var(--accent) 20%, var(--neon-core) 50%, var(--accent) 80%, transparent);
+        box-shadow: var(--glow-sm);
+      }
+
+      /* 2. Neon tube: the border is the light, with a bright core */
+      html[data-header~="tube"] .sh-bar {
+        border: 2px solid var(--neon-core);
+        border-radius: 999px;
+        box-shadow:
+          0 0 4px var(--accent),
+          0 0 16px var(--accent-glow),
+          inset 0 0 4px var(--accent),
+          inset 0 0 14px var(--accent-glow),
+          0 10px 30px var(--shadow);
+      }
+
+      /* 3. Split HUD: three floating pieces joined by thin lines */
+      html[data-header~="split"] .sh-bar {
+        background: none;
+        border: none;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      html[data-header~="split"] .sh-side { position: relative; }
+
+      html[data-header~="split"] .sh-side .sh-link,
+      html[data-header~="split"] .sh-logo {
+        background: var(--panel-bg);
+        border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+        border-radius: 4px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 8px 22px var(--shadow), inset 0 0 12px color-mix(in srgb, var(--accent) 8%, transparent);
+      }
+
+      html[data-header~="split"] .sh-side .sh-link { padding: 10px 18px; }
+      html[data-header~="split"] .sh-logo { padding: 4px 18px; }
+
+      html[data-header~="split"] .sh-left::after,
+      html[data-header~="split"] .sh-right::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 28px;
+        height: 1px;
+        background: var(--accent);
+        box-shadow: 0 0 6px var(--accent-glow);
+      }
+
+      html[data-header~="split"] .sh-left::after { right: 0; }
+      html[data-header~="split"] .sh-right::before { left: 0; }
+
+      /* 4. Angled cockpit: slanted ends, like a console */
+      html[data-header~="cockpit"] site-header {
+        filter: drop-shadow(0 0 1px var(--accent)) drop-shadow(0 0 8px var(--accent-glow));
+      }
+
+      html[data-header~="cockpit"] .sh-bar {
+        border: none;
+        border-radius: 0;
+        padding: 4px 56px;
+        /* the drop-shadow above outlines this shape; its blur can't see through a
+           filtered parent, so the bar is a little more solid instead */
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+        box-shadow: none;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 36px) 100%, 36px 100%);
+      }
+
+      /* 7. Scan beam: a faint light sweeps across every few seconds */
+      html[data-header~="scan"] .sh-bar { overflow: hidden; }
+
+      html[data-header~="scan"] .sh-bar::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -30%;
+        width: 30%;
+        pointer-events: none;
+        background: linear-gradient(90deg, transparent,
+                    color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+        animation: scan-beam 5s ease-in-out infinite;
+      }
+    }
+
+    /* 1. Edge-lit on phones: the glowing edge runs all the way round the logo circle */
+    @media (max-width: 768px) {
+      html[data-header~="edge"] .sh-logo {
+        border: 1.5px solid var(--neon-core);
+        box-shadow:
+          0 0 3px var(--accent),
+          0 0 12px var(--accent-glow),
+          inset 0 0 3px var(--accent),
+          inset 0 0 8px var(--accent-glow);
+      }
+    }
+
+    @keyframes scan-beam {
+      0%, 55% { transform: translateX(0); }
+      100%    { transform: translateX(440%); }
+    }
+
+    /* 5. Underline indicator: no glow, a thin lit line under the current/hovered link */
+    html[data-header~="underline"] .sh-link { position: relative; }
+
+    html[data-header~="underline"] .sh-link::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+      box-shadow: var(--glow-sm);
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+    }
+
+    html[data-header~="underline"] .sh-link:hover::after,
+    html[data-header~="underline"] .sh-link:focus-visible::after,
+    html[data-header~="underline"] .sh-link[aria-current="page"]::after {
+      transform: scaleX(1);
+    }
+
+    /* 6. Terminal: prompt-style labels with a blinking cursor */
+    html[data-header~="terminal"] .sh-text {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      text-transform: lowercase;
+      letter-spacing: 0.02em;
+      color: var(--accent-ink);
+    }
+
+    html[data-header~="terminal"] .sh-text::before { content: "> "; opacity: 0.7; }
+
+    html[data-header~="terminal"] .sh-text::after {
+      content: "_";
+      opacity: 0;
+    }
+
+    html[data-header~="terminal"] .sh-link:hover .sh-text::after,
+    html[data-header~="terminal"] .sh-link:focus-visible .sh-text::after,
+    html[data-header~="terminal"] .sh-link[aria-current="page"] .sh-text::after {
+      animation: cursor-blink 1s steps(1) infinite;
+    }
+
+    @keyframes cursor-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* 8. Shrink on scroll (works with any style; desktop only) */
+    @media (min-width: 769px) {
+      .sh-bar,
+      .sh-logo img,
+      .sh-text {
+        transition: max-width 0.35s ease, padding 0.35s ease, width 0.35s ease, opacity 0.25s ease;
+      }
+
+      .sh-text {
+        display: inline-block;
+        max-width: 8em;
+        overflow: hidden;
+        white-space: nowrap;
+        vertical-align: middle;
+      }
+
+      html.fx-shrink.scrolled .sh-bar { max-width: 360px; padding-block: 0; }
+      html.fx-shrink.scrolled .sh-logo img { width: 92px; }
+      html.fx-shrink.scrolled .sh-text { max-width: 0; opacity: 0; }
+      html.fx-shrink.scrolled .sh-link { gap: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html[data-header~="scan"] .sh-bar::after,
+      html[data-header~="terminal"] .sh-text::after { animation: none !important; }
+    }
+
     /* ---------- Sample-only effects panel ---------- */
     .fx-panel {
       position: fixed;
@@ -323,6 +524,19 @@
     .fx-panel summary { cursor: pointer; font-weight: 700; letter-spacing: 0.05em; }
     .fx-panel label { display: flex; gap: 8px; align-items: center; margin-top: 8px; cursor: pointer; }
     .fx-panel input { accent-color: var(--accent); }
+    .fx-panel hr { border: none; border-top: 1px solid var(--border); margin: 10px 0 2px; }
+    .fx-panel select {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      font: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      border-radius: 4px;
+      padding: 4px 6px;
+    }
+    .fx-panel .fx-label { display: block; margin-top: 8px; font-weight: 600; }
 
     @media (max-width: 768px) {
       main { padding: 24px 16px 140px; gap: 40px; }
@@ -344,6 +558,20 @@
     <label><input type="checkbox" data-fx="crt" checked> Scanlines</label>
     <label><input type="checkbox" data-fx="flicker" checked> Flicker on load</label>
     <label><input type="checkbox" data-fx="reveal" checked> Scroll reveal</label>
+    <hr>
+    <span class="fx-label">Header style</span>
+    <select id="header-style" aria-label="Header style">
+      <option value="hud">HUD bar (current)</option>
+      <option value="edge">1. Edge-lit glass</option>
+      <option value="tube">2. Neon tube</option>
+      <option value="split">3. Split HUD</option>
+      <option value="cockpit">4. Angled cockpit</option>
+      <option value="underline">5. Underline indicator</option>
+      <option value="terminal">6. Terminal</option>
+      <option value="scan">7. Scan beam</option>
+      <option value="edge terminal">1 + 6. Edge-lit terminal</option>
+    </select>
+    <label><input type="checkbox" data-fx="shrink"> 8. Shrink on scroll</label>
   </details>
 
   <main>
@@ -417,6 +645,17 @@
       });
       apply();
     });
+
+    // Header style switcher (sample only)
+    const headerSelect = document.getElementById("header-style");
+    const setHeader = () => html.dataset.header = headerSelect.value;
+    headerSelect.addEventListener("change", setHeader);
+    setHeader();
+
+    // Shrink on scroll: mark the page once it has scrolled a little
+    const markScrolled = () => html.classList.toggle("scrolled", scrollY > 40);
+    addEventListener("scroll", markScrolled, { passive: true });
+    markScrolled();
 
     // Reveal on scroll
     const io = new IntersectionObserver((entries) => {
