@@ -28,22 +28,39 @@
     --bg:           light-dark(#F2F4F4, var(--color-onyx));
     --surface:      light-dark(#FFFFFF, #1E1E1E);
     --border:       light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.10));
-    --grid-line:    light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.06));
 
     /* Text */
     --text:         light-dark(#161818, #F2F2F2);
     --text-muted:   light-dark(#4F5757, #B4B8B8);
 
-    /* Shadows (just the colour; pair with your own offsets/blur) */
-    --shadow:        light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.60));
-    --shadow-strong: light-dark(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.85));
+    /* Shadow colour (pair with your own offsets/blur) */
+    --shadow:       light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.60));
 
-    /* A light "chip" behind full-colour logos that need a pale backdrop */
     /* Type: Exo 2 for headings and UI, Crimson Pro for reading text */
-  --font-display: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  --font-body: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+    --font-display: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-body: 'Crimson Pro', Georgia, 'Times New Roman', serif;
 
-  --chip-bg:      light-dark(#F5F6F6, #FAFAFA);
+    /* ---------- Neon ----------
+       Dark mode: glowing tubes. Light mode: "blueprint", crisp ink with little glow. */
+    --neon-core:  light-dark(var(--accent-ink), color-mix(in srgb, var(--accent) 35%, white)); /* hot tube centre */
+    --glow-sm:    0 0 2px var(--accent), 0 0 6px var(--accent-glow);
+    --glow-md:    0 0 2px var(--accent), 0 0 10px var(--accent-glow), 0 0 24px var(--accent-glow);
+    --glow-lg:    0 0 3px var(--accent), 0 0 16px var(--accent-glow), 0 0 48px var(--accent-glow);
+    --panel-bg:   color-mix(in srgb, var(--surface) 72%, transparent);
+    --panel-line: color-mix(in srgb, var(--accent) 35%, transparent);
+    --grid-colour: color-mix(in srgb, var(--accent) 35%, transparent);
+    --scanline:   light-dark(rgba(0, 0, 0, 0.035), rgba(0, 0, 0, 0.12));
+}
+
+/* light-dark() only takes colours, so glow stacks and mix amounts switch here */
+@media (prefers-color-scheme: light) {
+    :root {
+        --panel-bg: color-mix(in srgb, var(--surface) 82%, transparent);
+        --grid-colour: color-mix(in srgb, var(--accent) 22%, transparent);
+        --glow-sm: 0 0 1px var(--accent);
+        --glow-md: 0 0 1px var(--accent), 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent);
+        --glow-lg: 0 0 1px var(--accent), 0 0 10px color-mix(in srgb, var(--accent) 25%, transparent);
+    }
 }
 
 /* No image may be wider than its container, so one oversized image

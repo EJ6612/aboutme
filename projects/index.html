@@ -2,38 +2,44 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Elijah Dodge</title>
+    <link rel="icon" type="image/png" href="/images/icons/face_icon.png">
+
+    <!-- Fonts: Exo 2 (headings, UI) and Crimson Pro (body text) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
-    <link type="text/css" rel="stylesheet" href="../styles/root.css" >
-    <link type="text/css" rel="stylesheet" href="../styles/style.css" >
-    <link type="text/css" rel="stylesheet" href="styles/proj-small_screens.css" >
-    <link type="text/css" rel="stylesheet" href="../styles/nav_footer_styles.css" >
-    <link type="text/css" rel="stylesheet" href="styles/proj-style.css" >
-    <link type="text/css" rel="stylesheet" href="/styles/header.css" >
+
+    <!-- Styles: tokens, base, page layout, shared parts, then the neon theme last -->
+    <link rel="stylesheet" href="/styles/root.css">
+    <link rel="stylesheet" href="/styles/style.css">
+    <link rel="stylesheet" href="/projects/styles/proj-style.css">
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/header.css">
+    <link rel="stylesheet" href="/styles/neon.css">
+
+    <!-- header.js runs straight away (it defines <site-header>); neon.js waits for the page -->
     <script src="/scripts/header.js"></script>
-    <title>Projects | Elijah Dodge</title>
-    <link rel="shortcut icon" type="image/x-icon" href="../images/icons/face_icon.png">
+    <script src="/scripts/neon.js" defer></script>
 </head>
 
 <body>
   <div id="content">
     <site-header></site-header>
 
-    <main class="main-content">
+    <main class="projects-page">
 
         <div class="projects-title">
-            <h1>Projects</h1>
+            <h1 class="flicker">Projects</h1>
         </div>
 
-        <div class="project-card-individual">
+        <div class="project-card-individual reveal">
             <div class="card-content">
                 <div class="text-left">
                     <div class="title">
                         <img src="images/upliftLink/uplift-Link-logo.png" alt="Uplift Link logo" >
-                        <h1 class="eEq-title">Uplift Link</h1>                
+                        <h2 class="project-title">Uplift Link</h2>                
                     </div>
                     <p>BYU-I 2024 Hackathon project. An app where users can save uplifting 
                         messages to share with strangers in passing via wireless connection.
@@ -49,21 +55,21 @@
             </div>            
 
             <div class="project-links">
-                <!--<a href="https://" target="_blank">
+                <!--<a href="https://" target="_blank" rel="noopener">
                     <img src="images/English_get.png" alt="microsoft store logo">
                 </a>-->
-                <a href="https://github.com/EJ6612/UpliftLink" target="_blank">
+                <a href="https://github.com/EJ6612/UpliftLink" target="_blank" rel="noopener">
                     <img class="invert-in-light" src="images/github-mark-white.png" alt="github logo">
                 </a>
             </div>            
         </div>
 
-        <div class="project-card-individual">
+        <div class="project-card-individual reveal">
             <div class="card-content">
                 <div class="text-left">
                     <div class="title">
                         <img src="images/easEquations/eEq_bold_squircle.png" alt="easEquations logo" >
-                        <h1 class="eEq-title">easEquations</h1>                
+                        <h2 class="project-title">easEquations</h2>                
                     </div>
                     <p>A project that I began in high school after a teacher said that if 
                     we coded our own app, we could use it on the math final. Over time
@@ -79,43 +85,21 @@
             </div>            
 
             <div class="project-links">
-                <a href="https://apps.microsoft.com/store/detail/9PL68PBZLGR5?launch=true&mode=full" target="_blank">
+                <a href="https://apps.microsoft.com/store/detail/9PL68PBZLGR5?launch=true&mode=full" target="_blank" rel="noopener">
                     <img src="images/English_get.png" alt="microsoft store logo">
                 </a>
-                <!--<a href="https://github.com/EJ6612/eEq-Windows" target="_blank">
+                <!--<a href="https://github.com/EJ6612/eEq-Windows" target="_blank" rel="noopener">
                     <img src="images/github-mark.png" alt="github logo">
                 </a>-->
             </div>            
         </div>
 
-        <div class="project-card-individual" >
-            <div class="card-content">
-                <div class="text-left">
-                    <div class="title">  
-                        <img class="invert-in-light" src="../images/signatures/sign_white-1080.png" alt="logo for this site, which is my initials (but fancy!)" >
-                        <h1>This Website!</h1>
-                    </div>
-                    <p>That's right! I designed and coded this website. Done in HTML, CSS, and a touch of JavaScript.</p>
-                </div>
-
-                <div class="content-right">
-                    <img class="project-screenshot" src="images/wdd130byui/aboutme-ss.png" alt="screenshot in progress">
-                </div>
-            </div>
-
-            <div class="project-links">
-                <a href="https://github.com/EJ6612/aboutme" target="_blank">
-                    <img class="invert-in-light" src="images/github-mark-white.png" alt="github logo">
-                </a>
-            </div>
-        </div>
-
-        <div class="project-card-individual" >
+        <div class="project-card-individual reveal">
             <div class="card-content">
                 <div class="text-left">
                     <div class="title">     
                         <img src="images/silentinq/300tile.png" alt="silent inquisition logo" >
-                        <h1 id="si-title">Silent Inquisition</h1>
+                        <h2 class="project-title">Silent Inquisition</h2>
                     </div>
                     <p>First published game. Worked with a small team in high school as a final project during my time at Sno-Isle Tech. Built for Windows 8.1,
                         coded with the Unity Engine in C#.
@@ -128,21 +112,21 @@
             </div>
 
             <div class="project-links">
-                <a href="https://apps.microsoft.com/store/detail/silent-inquisition/9P9GT070GNZX?hl=en-us&gl=us" target="_blank">
+                <a href="https://apps.microsoft.com/store/detail/silent-inquisition/9P9GT070GNZX?hl=en-us&gl=us" target="_blank" rel="noopener">
                     <img src="images/English_get.png" alt="microsoft store logo">
                 </a>
-                <a href="https://github.com/EJ6612/silentinquisition" target="_blank">
+                <a href="https://github.com/EJ6612/silentinquisition" target="_blank" rel="noopener">
                     <img class="invert-in-light" src="images/github-mark-white.png" alt="github logo">
                 </a>
             </div>
         </div>
 
-        <div class="project-card-individual" >
+        <div class="project-card-individual reveal">
             <div class="card-content">
                 <div class="text-left">
                     <div class="title">     
                         <img src="images/ussunity/unityicon.jpeg" alt="logo" >
-                        <h1>U.S.S Unity</h1>
+                        <h2 class="project-title">U.S.S Unity</h2>
                     </div>
                     <p>Another published game. Worked with another small team during my senior year of high school during my time at Sno-Isle Tech. Built for Windows 10,
                         coded with the Unity Engine in C#.
@@ -155,23 +139,23 @@
             </div>
 
             <div class="project-links">
-                <a href="https://www.microsoft.com/en-us/p/uss-unity/9PMNP0D0LDJZ?rtc=1&activetab=pivot:overviewtab" target="_blank">
+                <a href="https://www.microsoft.com/en-us/p/uss-unity/9PMNP0D0LDJZ?rtc=1&activetab=pivot:overviewtab" target="_blank" rel="noopener">
                     <img src="images/English_get.png" alt="ms store logo">
                 </a>
             </div>
         </div>
 
         <!--
-        <div class="project-card-individual" >
+        <div class="project-card-individual reveal">
             <img width="100px" id="project-logo" src="#" alt="logo" >
-            <h1>Project</h1>
+            <h2 class="project-title">Project</h2>
             <p>Description of project</p>
             <img width="500px" id="project-screenshot" src="#" alt="screenshot">
             <div class="project-links">
-            <a href="#" target="_blank">
+            <a href="#" target="_blank" rel="noopener">
                 <img width="50px" src="#" alt="ms store logo">
             </a>
-            <a href="#" target="_blank">
+            <a href="#" target="_blank" rel="noopener">
                 <img width="50px" src="#" alt="github logo">
             </a>
             </div>
