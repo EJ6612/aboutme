@@ -17,14 +17,13 @@ const SITE_LOGOS = {
   dark: "/images/signatures/signature_new_logo_retro.png",
 };
 
-// Links either side of the logo. icon: a single-colour image, used as a mask
-// so it takes the link's text colour (see .sh-icon in header.css).
+// Links either side of the logo
 const NAV_LINKS = {
   left: [
-    { href: "/projects/", label: "Projects", icon: "/images/topnav-icons/projects_retro.png" },
+    { href: "/projects/", label: "Projects" },
   ],
   right: [
-    { href: "/contact/", label: "Contact", icon: "/images/topnav-icons/contact_retro.png" },
+    { href: "/contact/", label: "Contact" },
   ],
 };
 
@@ -57,9 +56,8 @@ class SiteHeader extends HTMLElement {
     const here = normalizePath(location.pathname);
     const current = (href) => (normalizePath(href) === here ? ' aria-current="page"' : "");
 
-    const link = ({ href, label, icon }) => `
+    const link = ({ href, label }) => `
       <a class="sh-link" href="${href}"${current(href)}>
-        <span class="sh-icon" style="--icon: url('${icon}')" aria-hidden="true"></span>
         <span class="sh-text">${label}</span>
       </a>`;
 

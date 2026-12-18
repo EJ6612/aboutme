@@ -16,7 +16,7 @@
   --header-shadow: 0 10px 30px var(--shadow);
   --header-gap: 16px;        /* space between the floating bar and the screen edge */
   --header-max-width: 760px;
-  --header-shrunk-width: 360px;
+  --header-shrunk-width: 480px; /* room for the logo and both text links */
   --logo-width: 150px;
   --logo-shrunk-width: 92px;
   --mobile-bar-h: 60px;
@@ -118,7 +118,6 @@ site-header *::after {
 .sh-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   padding: 8px 12px;
   color: var(--header-text);
   text-decoration: none;
@@ -135,15 +134,12 @@ site-header *::after {
 
 .sh-text {
   display: inline-block;
-  max-width: 10em;
-  overflow: hidden;
   white-space: nowrap;
   vertical-align: middle;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   text-transform: lowercase;
   letter-spacing: 0.02em;
   color: var(--accent-ink);
-  transition: max-width 0.35s ease, opacity 0.25s ease;
 }
 
 /* "> " prompt and "_" cursor are decoration: the "/ ''" hides them from screen readers */
@@ -177,17 +173,6 @@ site-header *::after {
   border-radius: 12px;
 }
 
-/* Icon is drawn with a mask so it takes the link's text colour */
-.sh-icon {
-  width: 22px;
-  height: 22px;
-  display: block;
-  flex-shrink: 0;
-  background-color: currentColor;
-  -webkit-mask: var(--icon) center / contain no-repeat;
-  mask: var(--icon) center / contain no-repeat;
-}
-
 /* ---------- Flicker on at load, left to right ----------
    Only on the first page opened in a browser tab: header.js adds
    html.sh-intro then, and not on later navigations in that tab. */
@@ -208,10 +193,10 @@ html.sh-intro .sh-right .sh-link { animation-delay: 0.6s; }
 
 /* ---------- Desktop: shrink once scrolled (html.sh-scrolled set by header.js) ---------- */
 @media (min-width: 769px) {
-  html.sh-scrolled .sh-bar   { max-width: var(--header-shrunk-width); padding-block: 0; }
+  html.sh-scrolled .sh-bar      { max-width: var(--header-shrunk-width); padding-block: 0; }
   html.sh-scrolled .sh-logo img { width: var(--logo-shrunk-width); }
-  html.sh-scrolled .sh-text  { max-width: 0; opacity: 0; }
-  html.sh-scrolled .sh-link  { gap: 0; }
+  html.sh-scrolled .sh-left     { padding-right: 12px; }
+  html.sh-scrolled .sh-right    { padding-left: 12px; }
 }
 
 /* ---------- Phones: full-width bar fixed to the bottom edge ---------- */
@@ -268,10 +253,8 @@ html.sh-intro .sh-right .sh-link { animation-delay: 0.6s; }
   }
 
   .sh-link {
-    flex-direction: column;
-    gap: 3px;
     padding: 6px 10px;
-    font-size: 0.75rem;
+    font-size: 0.85rem;
   }
 
   /* Logo rises out of the bar inside a glowing ring */
@@ -331,6 +314,5 @@ html.sh-intro .sh-right .sh-link { animation-delay: 0.6s; }
 
   .sh-logo:hover  { transform: none; }
   .sh-bar,
-  .sh-logo img,
-  .sh-text        { transition: none; }
+  .sh-logo img    { transition: none; }
 }
