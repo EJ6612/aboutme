@@ -61,29 +61,12 @@
     width: 100%;
 }
 
-/* Stand-ins for a project's logo or screenshot until the real
-   image is added (see the Project Rockgel card in index.html) */
-.placeholder {
-    display: grid;
-    place-items: center;
-    border: 1.5px dashed var(--panel-line);
-    border-radius: 4px;
-    color: var(--text-muted);
-    font-family: var(--font-display);
-    font-size: 0.9rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
+/* Logo-sized placeholder beside a project's name
+   (the base .placeholder style is in /styles/style.css) */
 .placeholder-logo {
     width: 100px;
     aspect-ratio: 1;
     flex-shrink: 0;
-}
-
-.placeholder-screenshot {
-    width: 100%;
-    aspect-ratio: 16 / 10;
 }
 
 /* Store / GitHub badges under the card */
