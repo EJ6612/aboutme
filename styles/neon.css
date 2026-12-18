@@ -1,5 +1,5 @@
 /* ==========================================================
-   Neon theme: shared page styles. Load after the page's own CSS.
+   Neon theme: shared page styles. Load last, after the page's own CSS.
    Tokens (--neon-core, --glow-*, --panel-bg, --grid-colour, --scanline)
    live in root.css. The background layers (.neon-horizon, .neon-crt)
    and scroll reveal are added by /scripts/neon.js.
@@ -69,21 +69,75 @@ body {
 }
 
 /* ---------- Building blocks ---------- */
-.neon-text {
-    color: var(--neon-core);
-    text-shadow: var(--glow-md);
-}
-
-/* See-through glowing panel */
-.hud {
+/* See-through glowing panel. The Projects and Contact cards use the same
+   look; their padding and layout are set in their page's stylesheet. */
+.hud,
+.project-card-individual,
+.contact-card-individual {
     position: relative;
     background: var(--panel-bg);
     border: 1px solid var(--panel-line);
     border-radius: 4px;
-    padding: 28px 32px;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     box-shadow: 0 10px 30px var(--shadow), inset 0 0 18px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.hud {
+    padding: 28px 32px;
+}
+
+/* Glowing heading text, used for page titles and the name on Contact */
+.neon-text,
+.projects-title h1,
+.contact-card-individual h1 {
+    color: var(--neon-core);
+    text-shadow: var(--glow-md);
+}
+
+/* Smaller glow for card titles */
+.project h3,
+.project-card-individual .project-title {
+    color: var(--neon-core);
+    text-shadow: var(--glow-sm);
+}
+
+/* Photos and screenshots: a thin accent frame */
+.project .shot,
+.project-card-individual .project-screenshot,
+.contact-card-individual #elijah-random {
+    border-radius: 2px;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* Cards that light up on hover */
+.project,
+.project-card-individual {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.project:hover,
+.project-card-individual:hover {
+    border-color: var(--accent);
+    box-shadow: 0 14px 34px var(--shadow), var(--glow-sm);
+}
+
+.project:hover {
+    transform: translateY(-3px); /* home cards also lift a little */
+}
+
+/* Store / GitHub badges glow on hover */
+.links img,
+.project-links img {
+    transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.links a:hover img,
+.links a:focus-visible img,
+.project-links a:hover img,
+.project-links a:focus-visible img {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px var(--accent-glow));
 }
 
 /* Neon outline button: fills with the accent on hover */
@@ -172,8 +226,8 @@ html.neon-js .reveal.in {
     text-transform: uppercase;
 }
 
-.section-intro {
-    margin-bottom: 1.4em !important;
+.home .section-intro {
+    margin-bottom: 1.4em;
 }
 
 .project-grid {
@@ -182,33 +236,23 @@ html.neon-js .reveal.in {
     gap: 28px;
 }
 
+/* Home project cards (also .hud panels) */
 .project {
     padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 14px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.project:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent);
-    box-shadow: 0 14px 34px var(--shadow), var(--glow-sm);
 }
 
 .project .shot {
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
-    border-radius: 2px;
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .project h3 {
     margin: 0;
     font-size: 1.4rem;
-    color: var(--neon-core);
-    text-shadow: var(--glow-sm);
 }
 
 .project p {
@@ -227,13 +271,6 @@ html.neon-js .reveal.in {
     height: 30px;
     width: auto;
     opacity: 0.85;
-    transition: opacity 0.2s ease, filter 0.2s ease;
-}
-
-.links a:hover img,
-.links a:focus-visible img {
-    opacity: 1;
-    filter: drop-shadow(0 0 6px var(--accent-glow));
 }
 
 .actions {
@@ -255,70 +292,15 @@ html.neon-js .reveal.in {
 }
 
 /* ==========================================================
-   Projects page (existing markup, restyled)
+   Projects page extras (layout is in /projects/styles/proj-style.css)
    ========================================================== */
 .projects-title h1 {
-    color: var(--neon-core);
-    text-shadow: var(--glow-md);
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
 
-.project-card-individual {
-    background: var(--panel-bg);
-    border: 1px solid var(--panel-line);
-    border-radius: 4px;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 10px 30px var(--shadow), inset 0 0 18px color-mix(in srgb, var(--accent) 8%, transparent);
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.project-card-individual:hover {
-    border-color: var(--accent);
-    box-shadow: 0 14px 34px var(--shadow), var(--glow-sm);
-}
-
-.project-card-individual .project-title {
-    color: var(--neon-core);
-    text-shadow: var(--glow-sm);
-}
-
 .project-card-individual .project-screenshot {
-    border-radius: 2px;
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
     box-shadow: 0 6px 18px var(--shadow);
-}
-
-.project-card-individual .project-links img {
-    transition: filter 0.2s ease;
-}
-
-.project-card-individual .project-links a:hover img,
-.project-card-individual .project-links a:focus-visible img {
-    filter: drop-shadow(0 0 6px var(--accent-glow));
-}
-
-/* ==========================================================
-   Contact page (existing markup, restyled)
-   ========================================================== */
-.contact-card-individual {
-    background: var(--panel-bg);
-    border: 1px solid var(--panel-line);
-    border-radius: 4px;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 10px 30px var(--shadow), inset 0 0 18px color-mix(in srgb, var(--accent) 8%, transparent);
-}
-
-.contact-card-individual h1 {
-    color: var(--neon-core);
-    text-shadow: var(--glow-md);
-}
-
-.contact-card-individual #elijah-random {
-    border-radius: 2px;
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 /* ---------- Reduced motion: no flicker, no fade-ins ---------- */
@@ -334,7 +316,12 @@ html.neon-js .reveal.in {
     }
 
     .project,
+    .project-card-individual,
     .btn {
         transition: none;
+    }
+
+    .project:hover {
+        transform: none;
     }
 }

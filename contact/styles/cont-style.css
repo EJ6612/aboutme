@@ -25,6 +25,12 @@
     object-fit: cover;
 }
 
+/* Without JavaScript the random photo never gets a src: hide it
+   (the <noscript> photo shows instead) */
+#elijah-random:not([src]) {
+    display: none;
+}
+
 .name-message h1 {
     font-size: 2.2rem;
     margin: 0 0 0.5em;

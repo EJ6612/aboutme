@@ -28,18 +28,13 @@
     --bg:           light-dark(#F2F4F4, var(--color-onyx));
     --surface:      light-dark(#FFFFFF, #1E1E1E);
     --border:       light-dark(rgba(0, 0, 0, 0.10), rgba(255, 255, 255, 0.10));
-    --grid-line:    light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.06));
 
     /* Text */
     --text:         light-dark(#161818, #F2F2F2);
     --text-muted:   light-dark(#4F5757, #B4B8B8);
 
-    /* Shadows (just the colour; pair with your own offsets/blur) */
-    --shadow:        light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.60));
-    --shadow-strong: light-dark(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.85));
-
-    /* A light "chip" behind full-colour logos that need a pale backdrop */
-    --chip-bg:      light-dark(#F5F6F6, #FAFAFA);
+    /* Shadow colour (pair with your own offsets/blur) */
+    --shadow:       light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.60));
 
     /* Type: Exo 2 for headings and UI, Crimson Pro for reading text */
     --font-display: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;

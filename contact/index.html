@@ -2,21 +2,26 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me | Elijah Dodge</title>
+    <link rel="icon" type="image/png" href="/images/icons/face_icon.png">
+
+    <!-- Fonts: Exo 2 (headings, UI) and Crimson Pro (body text) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
-    <link type="text/css" rel="stylesheet" href="../styles/root.css" >
-    <link type="text/css" rel="stylesheet" href="../styles/style.css" >
-    <link type="text/css" rel="stylesheet" href="../styles/footer.css" >
-    <link type="text/css" rel="stylesheet" href="styles/cont-style.css" >
-    <link type="text/css" rel="stylesheet" href="/styles/header.css" >
-    <link type="text/css" rel="stylesheet" href="/styles/neon.css" >
+
+    <!-- Styles: tokens, base, page layout, shared parts, then the neon theme last -->
+    <link rel="stylesheet" href="/styles/root.css">
+    <link rel="stylesheet" href="/styles/style.css">
+    <link rel="stylesheet" href="/contact/styles/cont-style.css">
+    <link rel="stylesheet" href="/styles/footer.css">
+    <link rel="stylesheet" href="/styles/header.css">
+    <link rel="stylesheet" href="/styles/neon.css">
+
+    <!-- header.js runs straight away (it defines <site-header>); neon.js waits for the page -->
     <script src="/scripts/header.js"></script>
     <script src="/scripts/neon.js" defer></script>
-    <title>Contact Me | Elijah Dodge</title>
-    <link rel="icon" type="image/png" href="/images/icons/face_icon.png">
 </head>
 
 <body>
@@ -25,43 +30,43 @@
 
     <main class="contact-page">
       <div class="contact-card-individual reveal">
-          <div class="photo-left">
-            <img id="elijah-random" src="images/elijah/2024-film.jpg" alt="flattering picture of me">
-            <script src="../scripts/random_elijah.js"></script>
+        <div class="photo-left">
+          <!-- random_elijah.js picks one of a few photos; <noscript> shows a fixed one without JavaScript.
+               (No src on the <img> itself, so the browser doesn't download a photo it's about to replace.) -->
+          <img id="elijah-random" alt="flattering picture of me">
+          <script src="/scripts/random_elijah.js"></script>
+          <noscript><img src="images/elijah/2024-film.jpg" alt="flattering picture of me"></noscript>
+        </div>
+
+        <div class="text-right">
+          <div class="name-message">
+            <h1 class="flicker">Elijah Dodge</h1>
+            <p>Feel free to send me an email or message.</p>
+            <p>You can contact me via email or social media. Discover my projects via GitHub and the Microsoft Store.</p>
           </div>
 
-          <div class="text-right">
-            <div class="name-message">
-              <h1 class="flicker">Elijah Dodge</h1>
-              <p>Feel free to send me an email or message.</p> 
-              <p>You can contact me via email or social media. Discover my projects via GitHub and the Microsoft Store.</p>
-            </div>                     
-            
-            <div class="socialize">
-              <a href="mailto:elijah.dodge@outlook.com">
-                <img src="images/outlook.png" alt="Outlook logo (rights to Microsoft)">
-              </a>   
-                <a href="https://github.com/EJ6612" target="_blank" rel="noopener">
-                    <img class="invert-in-light" src="../projects/images/github-mark-white.png" alt="github logo">
-                </a>
-                <a href="https://apps.microsoft.com/store/search?hl=en-us&gl=us&publisher=Puzzled%20Frog" target="_blank" rel="noopener">
-                    <img src="../projects/images/Microsoft_Store_icon.png" alt="microsoft store logo">
-                </a>
-                <a href="https://www.linkedin.com/in/elijah6612/" target="_blank" rel="noopener">
-                  <img src="images/In-Blue-128-TM.png" alt="linkedin logo">
-              </a>
-            </div>
+          <!-- Contact links, shown as neon icon tiles (styles in cont-style.css) -->
+          <div class="socialize">
+            <a href="mailto:elijah.dodge@outlook.com">
+              <img src="images/outlook.png" alt="Outlook logo (rights to Microsoft)">
+            </a>
+            <a href="https://github.com/EJ6612" target="_blank" rel="noopener">
+              <img class="invert-in-light" src="/projects/images/github-mark-white.png" alt="github logo">
+            </a>
+            <a href="https://apps.microsoft.com/store/search?hl=en-us&gl=us&publisher=Puzzled%20Frog" target="_blank" rel="noopener">
+              <img src="/projects/images/Microsoft_Store_icon.png" alt="microsoft store logo">
+            </a>
+            <a href="https://www.linkedin.com/in/elijah6612/" target="_blank" rel="noopener">
+              <img src="images/In-Blue-128-TM.png" alt="linkedin logo">
+            </a>
+          </div>
         </div>
-      </div>  
+      </div>
+    </main>
 
-  </main>
+    <div id="footer"></div>
+  </div>
 
-  <div id="footer"></div>
-
-    
-</div>
   <script src="/scripts/loadFooter.js"></script>
 </body>
-
-
 </html>
