@@ -39,14 +39,6 @@
         align-items: center;
     }
 
-    .welcome-card-photo {
-        border: 1em solid var(--accent);
-        width: 16em;
-        height: 16em;
-        object-fit: cover;
-        border-radius: 0.25em;
-    }
-
     .welcome-card-text {
         background-color: transparent;
         margin-left: 0;
